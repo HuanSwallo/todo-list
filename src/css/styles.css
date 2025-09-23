@@ -1,0 +1,320 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap');
+
+:root {
+    /*Colors*/
+    --primary-color: #1d8fcd;
+    --secondary-color: #cd5b1d;
+    --low-secondary-color: #a44917;
+    --high-secondary-color: #d77c4a;
+    --custom-white: #fff;
+    --sidebar-color: #fcfaf8;
+    --custom-green: #008f11;
+    --custom-orange: #ffc600;
+    --custom-red: #ff003c;
+    --shadow-color: rgba(0, 0, 0, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style: none;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--background-color);
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+dialog {
+  border: none;
+  border-radius: 8px;
+  padding: 2rem;
+  width: 300px;
+  max-width: 90%; /* keeps it responsive when zooming in a lot */
+  /* Center the dialog */
+  position: fixed; /* remains on a fixed spot even when user scrolls down */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 8px 32px var(--shadow-color);
+}
+
+form label {
+  display: block; /* Starts on newline and takes up the width*/
+  margin-bottom: 0.5rem;
+  color: var(--secondary-color);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+dialog::backdrop {
+  background-color: var(--shadow-color);
+  backdrop-filter: blur(2px); /* Blurs the background when dialog is opened */
+}
+
+dialog label span {
+  color: var(--custom-red);
+}
+
+dialog input,
+dialog textarea,
+dialog select {
+  color: var(--secondary-color);
+  border: none;
+  border-bottom: 2px solid var(--secondary-color);
+  width: 100%; /* Takes up the whole line in container */
+  padding: 0.5rem;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+dialog input:focus,
+dialog textarea:focus,
+dialog select:focus {
+  outline: none;
+  background-color: #faefe8;
+  border-bottom: 2px solid var(--primary-color);
+}
+
+dialog button {
+  color: var(--custom-white);
+  background-color: var(--low-secondary-color);
+  padding: 0.75rem;
+  font-size: 1rem;
+  border-radius: 4px;
+}
+
+dialog button:hover {
+  color: var(--custom-white);
+  background-color: var(--high-secondary-color);
+}
+
+dialog form div:has(> button) { /* Selects any div inside the form that has a direct child button */
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 1rem;
+}
+
+dialog form div:has(#isDone) {
+  display: flex;
+  align-items: center;
+}
+
+
+.container {
+    display: grid;
+    grid-template-areas: /* 2x2 grid */
+        "header header"
+        "sidebar main";
+    grid-template-columns: 1fr 3fr;
+    grid-template-rows: auto 1fr;
+    
+    height: 100vh;
+}
+
+.header {
+    grid-area: header;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 1rem;
+    background-color: var(--sidebar-color);
+    color: var(--primary-color);
+    font-size: 2rem;
+    font-weight: bold;
+    border-bottom: 1px solid var(--secondary-color);
+    box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.sidebar {
+    grid-area: sidebar;
+    padding: 1rem;
+    background-color: var(--sidebar-color);
+    border-right: 1px solid var(--secondary-color);
+    box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.main {
+  width: 100%; /* Takes up full available space*/
+  max-width: 800px; /* Limits the width on large screens */
+  padding: 0 3rem; /* Horizontal padding on right and left */
+}
+
+.new-project, .new-todo {
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--primary-color); /* fills the shape */
+  /* CSS Masking for SVG images 
+    webkit-mask: For old webkit browsers
+    mask: For modern browsers
+  */
+  -webkit-mask: url('../images/add.svg') no-repeat center; /* image displays once and centered */
+  -webkit-mask-size: 60%;
+  mask: url('../images/add.svg') no-repeat center; /* image displays once and centered */
+  mask-size: 60%;
+}
+
+.new-project:hover, .new-todo:hover, .remove-project:hover, .todo-delete:hover, .todo-edit:hover {
+  transform: scale(0.9);
+}
+
+.remove-project, .todo-delete {
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: var(--custom-red);
+  /* CSS Masking for SVG images 
+    webkit-mask: For old webkit browsers
+    mask: For modern browsers
+  */
+  -webkit-mask: url('../images/remove.svg') no-repeat center; /* image displays once and centered */
+  -webkit-mask-size: contain; /* scales the image to fit the container */
+  mask: url('../images/remove.svg') no-repeat center; /* image displays once and centered */
+  mask-size: contain; /* scales the image to fit the container */
+}
+
+.remove-project {
+  margin-left: auto;
+}
+
+.project-item {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 550;
+  color: var(--secondary-color);
+}
+
+.project-item:hover {
+  background-color: var(--low-secondary-color);
+  color: var(--custom-white);
+  border-radius: 4px;
+}
+
+.project-item:hover .remove-project {
+  background: var(--custom-white);
+}
+
+.active {
+  background-color: var(--high-secondary-color);
+  color: var(--custom-white);
+  border-radius: 4px;
+}
+
+.main {
+    grid-area: main;
+}
+
+.projects {
+  margin: 1em 0;
+  padding: 1em;
+  
+}
+
+.project-item {
+  cursor: pointer;
+}
+
+.todos {
+  margin-left: 1em;
+  padding: 0.5em;
+ 
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  align-items: start;
+  border-bottom: 1px solid var(--shadow-color);
+}
+
+.todo-done {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--primary-color);
+  border-radius: 50%;
+}
+
+.todo-done.done {
+  background: var(--primary-color);
+}
+
+.todo-info {
+  display: grid;
+  grid-template-rows: auto auto auto;
+}
+
+.todo-topRow {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+}
+
+.todo-title {
+  color: var(--primary-color);
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.todo-btns {
+  display: flex;
+  margin-left: auto;
+  gap: 1rem;
+}
+
+.todo-edit {
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: var(--primary-color);
+  -webkit-mask: url('../images/edit.svg') no-repeat center;
+  -webkit-mask-size: contain;
+  mask: url('../images/edit.svg') no-repeat center;
+  mask-size: contain;
+}
+
+.todo-desc {
+  color: var(--secondary-color);
+  font-size: 0.9rem;
+  overflow: hidden; /* Hides overflow text */
+  text-overflow: ellipsis; /* Adds ... at the end of overflow text */
+}
+
+.todo-bottomRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.todo-priority.high {
+  color: var(--custom-red);
+}
+.todo-priority.medium {
+  color: var(--custom-orange);
+}
+.todo-priority.low {
+  color: var(--custom-green);
+}
